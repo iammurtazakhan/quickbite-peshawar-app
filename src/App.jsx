@@ -39,9 +39,9 @@ function QuickBiteApp() {
   const [isLocationOpen, setIsLocationOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
 
-  // Splash Screen timer (1.2 seconds)
+  // Splash Screen duration (1.5 seconds)
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 1200);
+    const timer = setTimeout(() => setIsLoading(false), 1500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -161,6 +161,7 @@ function QuickBiteApp() {
   );
 }
 
+// Main App export wrapping the Context Provider
 export default function App() {
   return (
     <AppProvider>

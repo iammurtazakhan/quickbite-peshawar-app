@@ -3,11 +3,14 @@ import { UtensilsCrossed, Sparkles } from 'lucide-react';
 
 const SplashScreen = () => {
   return (
-    <div className="fixed inset-0 z-50 bg-brand-black flex flex-col items-center justify-center p-6 text-white">
+    <div className="fixed inset-0 z-50 bg-[#101010] flex flex-col items-center justify-center p-6 text-white select-none">
       <div className="relative">
-        <div className="absolute -inset-4 bg-brand-orange/20 rounded-full blur-xl animate-pulse" />
-        <div className="relative w-20 h-20 bg-brand-surface border border-brand-orange/40 rounded-3xl flex items-center justify-center text-brand-orange shadow-2xl">
-          <UtensilsCrossed className="w-10 h-10 animate-bounce text-brand-orange" />
+        {/* Glow Ring Effect */}
+        <div className="absolute -inset-4 bg-brand-orange/20 rounded-full blur-2xl animate-pulse" />
+        
+        {/* Logo Container */}
+        <div className="relative w-24 h-24 bg-brand-card border border-brand-orange/40 rounded-3xl flex items-center justify-center text-brand-orange shadow-2xl shadow-brand-orange/30">
+          <UtensilsCrossed className="w-12 h-12 animate-bounce text-brand-orange" />
         </div>
       </div>
 
@@ -18,8 +21,8 @@ const SplashScreen = () => {
         Good Food. Fast Ordering.
       </p>
 
-      <div className="flex items-center gap-1.5 mt-8 bg-brand-surface/60 border border-neutral-800 px-3 py-1.5 rounded-full text-[10px] text-brand-orange">
-        <Sparkles className="w-3 h-3" />
+      <div className="flex items-center gap-1.5 mt-8 bg-brand-surface/80 border border-neutral-800 px-3.5 py-1.5 rounded-full text-[11px] text-brand-orange font-medium shadow-inner">
+        <Sparkles className="w-3.5 h-3.5" />
         <span>Peshawar, Pakistan</span>
       </div>
     </div>
