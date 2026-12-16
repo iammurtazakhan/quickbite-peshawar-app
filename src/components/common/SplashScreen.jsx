@@ -1,0 +1,29 @@
+import React from 'react';
+import { UtensilsCrossed, Sparkles } from 'lucide-react';
+
+const SplashScreen = () => {
+  return (
+    <div className="fixed inset-0 z-50 bg-brand-black flex flex-col items-center justify-center p-6 text-white">
+      <div className="relative">
+        <div className="absolute -inset-4 bg-brand-orange/20 rounded-full blur-xl animate-pulse" />
+        <div className="relative w-20 h-20 bg-brand-surface border border-brand-orange/40 rounded-3xl flex items-center justify-center text-brand-orange shadow-2xl">
+          <UtensilsCrossed className="w-10 h-10 animate-bounce text-brand-orange" />
+        </div>
+      </div>
+
+      <h1 className="text-3xl font-black tracking-tight mt-6">
+        Quick<span className="text-brand-orange">Bite</span>
+      </h1>
+      <p className="text-xs text-brand-muted mt-1 tracking-widest uppercase font-semibold">
+        Good Food. Fast Ordering.
+      </p>
+
+      <div className="flex items-center gap-1.5 mt-8 bg-brand-surface/60 border border-neutral-800 px-3 py-1.5 rounded-full text-[10px] text-brand-orange">
+        <Sparkles className="w-3 h-3" />
+        <span>Peshawar, Pakistan</span>
+      </div>
+    </div>
+  );
+};
+
+export default SplashScreen;
