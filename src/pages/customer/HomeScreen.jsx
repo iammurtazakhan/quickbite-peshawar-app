@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import RestaurantCard from '../../components/restaurant/RestaurantCard';
 import FoodCard from '../../components/food/FoodCard';
-import { Sparkles, Flame, Search, Tag, ArrowRight } from 'lucide-react';
+import { Sparkles, Flame, Search, Tag, ArrowRight, Download, Smartphone } from 'lucide-react';
 
 const HomeScreen = ({ onSearchClick }) => {
   const { 
@@ -16,16 +16,46 @@ const HomeScreen = ({ onSearchClick }) => {
     setActiveTab 
   } = useApp();
 
-  // Filter products by selected category
   const filteredProducts = selectedCategory === 'cat-all'
     ? products
     : products.filter(p => p.category === selectedCategory);
 
-  // Popular restaurants in Peshawar
   const popularRestaurants = restaurants.filter(r => r.isPopular);
+
+  const handleDownloadApp = () => {
+    alert("QuickBite Android App download shuru ho rahi hai!");
+    const link = document.createElement('a');
+    link.href = '/quickbite.apk';
+    link.download = 'QuickBite-Peshawar.apk';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
   return (
     <div className="space-y-6 pb-6">
+
+      {/* ======================================================== */}
+      {/* 🚀 NOTENEST STYLE HOME SCREEN APK DOWNLOAD BANNER       */}
+      {/* ======================================================== */}
+      <div className="relative overflow-hidden bg-gradient-to-r from-brand-orange via-amber-600 to-neutral-900 p-4 rounded-2xl text-white shadow-xl border border-brand-orange/30 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-11 h-11 rounded-xl bg-black/30 backdrop-blur-md flex items-center justify-center shrink-0">
+            <Smartphone className="w-6 h-6 text-white animate-pulse" />
+          </div>
+          <div>
+            <h3 className="font-extrabold text-xs">Download QuickBite App</h3>
+            <p className="text-[10px] text-white/90">Get the official Android APK</p>
+          </div>
+        </div>
+        <button
+          onClick={handleDownloadApp}
+          className="bg-black text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 hover:bg-neutral-900 active:scale-95 transition-all shadow-md shrink-0 cursor-pointer"
+        >
+          <Download className="w-3.5 h-3.5 text-brand-orange" />
+          <span>APK</span>
+        </button>
+      </div>
 
       {/* 1. Search Bar Trigger */}
       <div 
@@ -68,13 +98,12 @@ const HomeScreen = ({ onSearchClick }) => {
                 </span>
                 <button 
                   onClick={() => setActiveTab('explore')}
-                  className="text-xs font-bold flex items-center gap-1 hover:underline"
+                  className="text-xs font-bold flex items-center gap-1 hover:underline cursor-pointer"
                 >
                   Order <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              {/* Background Glow */}
               <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-white/10 rounded-full blur-xl pointer-events-none" />
             </div>
           ))}
@@ -93,7 +122,7 @@ const HomeScreen = ({ onSearchClick }) => {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border shrink-0 ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all border shrink-0 cursor-pointer ${
                   isSelected
                     ? 'bg-brand-orange border-brand-orange text-white shadow-md shadow-brand-orange/20 scale-105'
                     : 'bg-brand-surface border-neutral-800 text-brand-muted hover:text-white hover:border-neutral-700'
@@ -116,9 +145,9 @@ const HomeScreen = ({ onSearchClick }) => {
           </h2>
           <button 
             onClick={() => setActiveTab('explore')}
-            className="text-xs font-semibold text-brand-orange hover:underline flex items-center gap-0.5"
+            className="text-xs font-semibold text-brand-orange hover:underline flex items-center gap-0.5 cursor-pointer"
           >
-            See All <ArrowRight className="w-3 3" />
+            See All <ArrowRight className="w-3 h-3" />
           </button>
         </div>
 
@@ -133,7 +162,7 @@ const HomeScreen = ({ onSearchClick }) => {
         </div>
       </div>
 
-      {/* 5. Trending Dishes / Products */}
+      {/* 5. Trending Dishes */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
